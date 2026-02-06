@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card p-3"><h6>Students</h6><h3>{{ student_count }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Teachers</h6><h3>{{ teacher_count }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Classes</h6><h3>{{ class_count }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3"><h6>Subjects</h6><h3>{{ subject_count }}</h3></div></div>
+</div>
+<div class="card p-3">
+    <h5>Attendance Overview</h5>
+    <ul>
+        {% for item in attendance_summary %}
+            <li>{{ item.status|title }}: {{ item.total }}</li>
+        {% empty %}
+            <li>No attendance records yet.</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Average Marks:</strong> {{ average_marks|floatformat:2 }}</p>
+</div>
+{% endblock %}

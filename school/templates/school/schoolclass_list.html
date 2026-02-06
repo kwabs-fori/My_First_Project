@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><h2>Classes</h2><a class="btn btn-primary" href="{% url 'class_add' %}">Add Class</a></div>
+<table class="table table-striped"><tr><th>Name</th><th>Section</th><th>Teacher</th><th>Actions</th></tr>
+{% for schoolclass in object_list %}<tr><td>{{ schoolclass.name }}</td><td>{{ schoolclass.section }}</td><td>{{ schoolclass.class_teacher }}</td><td><a href="{% url 'class_edit' schoolclass.pk %}">Edit</a> | <a href="{% url 'class_delete' schoolclass.pk %}">Delete</a></td></tr>{% endfor %}
+</table>
+{% endblock %}

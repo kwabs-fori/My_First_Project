@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<h2>Delete Student</h2><form method="post">{% csrf_token %}<p>Delete {{ object }}?</p><button class="btn btn-danger">Confirm</button></form>{% endblock %}
